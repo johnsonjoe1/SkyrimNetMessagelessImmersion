@@ -4,6 +4,7 @@
 #include "DumpThoughts.h"
 #include "handle_AND_modesty.h"
 #include "handle_armor_activation.h"
+#include "handle_battlefuck.h"
 #include "handle_furniture_activation.h"
 #include "handle_mod_broadcasts.h"
 #include "handle_active_magic_effect_changes.h"
@@ -164,6 +165,7 @@ namespace
 		handle_fame::reset_fame_tracking();
 		PlayerThoughtHistory::Clear();
 		set_current_animation_status("not_in_a_scene", "game loaded or started");
+		handle_battlefuck::reset_game_session_state();
 	}
 
 	void ResumePeriodicChecks()

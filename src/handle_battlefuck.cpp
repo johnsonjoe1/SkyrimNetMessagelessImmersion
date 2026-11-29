@@ -10,6 +10,20 @@ static bool insertion_occurred = false;
 static bool push_down_occurred = false;
 static bool attacker_undressed = false;
 
+void handle_battlefuck::reset_scene(std::string_view reason)
+{
+	insertion_occurred = false;
+	push_down_occurred = false;
+	attacker_undressed = false;
+	set_current_battlefuck_status("not_in_a_scene", reason);
+}
+
+void handle_battlefuck::reset_game_session_state()
+{
+	reset_scene("game loaded or started");
+	last_battlefuck_stage_start_thought_timestamp = std::chrono::steady_clock::now() - std::chrono::hours(1);
+}
+
 bool handle_battlefuck::has_attacker_undressed()
 {
 	return attacker_undressed;
@@ -139,10 +153,7 @@ bool handle_battlefuck::try_handle_mod_event(const SKSE::ModCallbackEvent* a_eve
 	}
 	// MOD EVENT:  Name:  "AnimationEnding_BattleFuck" :  this is the end of a BattleFuck scene.  We absolutely should comment on it.
 	if ( (std::strcmp(a_event->eventName.c_str() , "AnimationEnd_BattleFuck") == 0)  ) {
-		insertion_occurred = false;
-		push_down_occurred = false;
-		attacker_undressed = false;
-		set_current_battlefuck_status("not_in_a_scene", std::format("Mod Event detected: {}", a_event->eventName.c_str()));
+		reset_scene(std::format("Mod Event detected: {}", a_event->eventName.c_str()));
 		// This event is always about the player, nobody else.
 		std::string  thought_message = std::format("YOU, the player character, survived a sexual assault.  Maybe you got completely undressed by the attacker and maybe he even fucked you and came inside of you, while everybody else stood by and watched, but regardless of that, the assault is over now and you can get dressed again.  Say so and let us know what you are feeling and thinking in that moment.");
 		// DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(thought_message);   // this should be rare enough to use the important TTS thought channel.
