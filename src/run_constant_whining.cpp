@@ -47,8 +47,15 @@ namespace
 
 				switch (effect->spell->GetLocalFormID()) {
 				case 0xAA11:  // Vaginal stamina regeneration
+					vaginalStaminaRegeneration = true;
+					vaginalPain = true;
+					break;
 				case 0xAA13:  // Vaginal movement speed
+					vaginalMovementSpeed = true;
+					vaginalPain = true;
+					break;
 				case 0xAA15:  // Vaginal health regeneration
+					vaginalHealthRegeneration = true;
 					vaginalPain = true;
 					break;
 				case 0xAA0B:  // Anal health regeneration
@@ -66,6 +73,9 @@ namespace
 
 			const RE::TESFile* apropos;
 			bool vaginalPain = false;
+			bool vaginalStaminaRegeneration = false;
+			bool vaginalHealthRegeneration = false;
+			bool vaginalMovementSpeed = false;
 			bool analPain = false;
 			bool oralPain = false;
 		};
@@ -74,8 +84,19 @@ namespace
 		target->VisitEffects(wear);
 		if (wear.vaginalPain &&
 			(!lastAproposVaginalWhiningTimestamp || std::chrono::steady_clock::now() - *lastAproposVaginalWhiningTimestamp >= vaginalCooldown)) {
+				std::string vaginalComplaint = "Your pussy still hurts from being fucked hard. The pain is taking a toll on you. ";
+				if (wear.vaginalMovementSpeed) {
+					vaginalComplaint += "In particular your movement speed is affected, because you cannot walk so fast with your pussy in pain. ";
+				}
+				if (wear.vaginalHealthRegeneration) {
+					vaginalComplaint += "In particular your health regeneration is also affected, making recovery slower because of the injury in your pussy. ";
+				}
+				if (wear.vaginalStaminaRegeneration) {
+					vaginalComplaint += "And also your stamina regeneration is affected, making spellcasting harder because of the pussy pain. ";
+				}	
+				vaginalComplaint += "In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.";
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
-				"Your pussy still hurts from being fucked hard. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
+				vaginalComplaint.c_str());
 			lastAproposVaginalWhiningTimestamp = std::chrono::steady_clock::now();
 		}
 		if (wear.analPain &&
