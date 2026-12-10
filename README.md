@@ -104,13 +104,14 @@ Additional working settings:
 
 | Section | Setting | Supplied value and behavior |
 | --- | --- | --- |
+| `[General]` | `EnablePlugin` | `1` enables SNMI and is the default when omitted. `0` disables gameplay functionality while retaining startup logging, config loading, and no-op Papyrus bindings. Restart the game after editing. |
 | `[General]` | `DebugLogging` | `1` enables verbose native logging and the bridge's guarded Papyrus traces. `0` limits native logging to warnings/errors after startup configuration and disables those traces. If omitted, defaults to `0`. It does not disable HUD reports or character-name-dependent debug popups. |
 | `[Thoughts]` | `SLSFthoughtThreshold` | `5`: minimum absolute fame change per category since the previous check. `0` allows any change; negative values fall back to `5`. |
 | `[Thoughts]` | `SLSFthoughtCooldown` | `300`: shared cooldown between fame thoughts, in seconds. `0` disables it; negative values fall back to `300`. |
 | `[Timing]` | `UpdateInterval` | `5`: periodic check interval in whole seconds. Values below `1` are treated as `1`. |
 | `[Timing]` | `SilenceRequiredBeforeSpontaneousStatusWhining` | `90`: seconds since the last SNMI thought submission or periodic dialogue check before spontaneous complaints are eligible. Accepts non-negative whole numbers; invalid values fall back to `90`. The character name `Lillith` currently overrides this to `20`. |
 
-`EnablePlugin` and `EnableAproposThoughts` are placeholders and currently have no effect. Most other behavior remains hard-coded, including character-name-dependent debug behavior for `Lillith`. The silence setting does not change fixed delays such as the 19-second delay for YPS style-change thoughts.
+`EnableAproposThoughts` is a placeholder and currently has no effect. Most other behavior remains hard-coded, including character-name-dependent debug behavior for `Lillith`. The silence setting does not change fixed delays such as the 19-second delay for YPS style-change thoughts.
 
 If you want, you can disable e.g. the background thought channel. On SkyrimNet beta25 RC7 or later, disable or edit it through the `johnsonjoe1.snmi` external plugin in SkyrimNet's dashboard. On RC6 or earlier, delete or edit `SKSE/Plugins/SkyrimNet/config/triggers/SNMI_Pump_BACKGROUNDCHANNEL_PlayerThought.yaml`.
 

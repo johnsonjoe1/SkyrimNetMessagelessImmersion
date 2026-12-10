@@ -367,8 +367,6 @@ static ChangesToTheActiveMagicEffectListEventHandler g_ChangesToTheActiveMagicEf
 static ModEventHandler g_mod_event_handler;
 static MenuOpenCloseEventHandler g_menuOpenCloseEventHandler;
 
-auto* source = RE::ScriptEventSourceHolder::GetSingleton();
-
 void MessageHandler(SKSE::MessagingInterface::Message* a_msg)
 {
 	switch (a_msg->type) {
@@ -390,7 +388,7 @@ void MessageHandler(SKSE::MessagingInterface::Message* a_msg)
 		handle_worn_equipment_change::register_event_handler();
 		handle_inventory_change::register_event_handler();
 
-		if (source) {
+		if (auto* source = RE::ScriptEventSourceHolder::GetSingleton()) {
 			source->AddEventSink<RE::TESActiveEffectApplyRemoveEvent>(&g_ChangesToTheActiveMagicEffectListEventHandler);
 			SKSE::log::info("[SkyrimNetMessagelessImmersion] 0005: Registered ACTIVE-MAGIC-EFFECT-CHANGE event sink");
 		} else {
@@ -455,18 +453,17 @@ SKSEPluginLoad(const SKSE::LoadInterface *skse) {
     SKSE::Init(skse);
 	SetupLog();
 	LogStartupInformation(skse);
+	SNMI::LoadSettings();
 
-    auto messaging = SKSE::GetMessagingInterface();
-	if (!messaging->RegisterListener("SKSE", MessageHandler)) {
-		return false;
+	if (SNMI::GetSettings().enablePlugin) {
+		auto messaging = SKSE::GetMessagingInterface();
+		if (!messaging->RegisterListener("SKSE", MessageHandler)) {
+			return false;
+		}
 	}
 
-	// We NEED to register the papyrus interfaces here, before the Virtual-Machine is running.
-	// Otherwise we get an error in the papayrus.log.0:  [05/21/2026 - 07:26:51PM] error: Unbound native function "SetMilkLevel" called
+	// Bind the Papyrus bridge even when disabled so existing scripts can call its no-op natives.
 	SKSE::GetPapyrusInterface()->Register(SNMIPapyrus::Register);
-
-	// Try to load the (dummy) config.ini file, so that we can read the settings from it.  
-	SNMI::LoadSettings();
 
     return true;
 }

@@ -4,6 +4,7 @@ namespace SNMI
 {
     struct Settings
     {
+        bool enablePlugin{ true };
         bool debugLogging{ true };
 		bool enablePlayerDirtThoughts{ true };
 		bool enableMilkThoughts{ true };

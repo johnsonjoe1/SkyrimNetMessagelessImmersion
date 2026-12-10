@@ -416,35 +416,40 @@ float SNMIPapyrus::GetKeepaliveLevel()     //  Here we must NOT use static.  Tha
 {    return _keepaliveLevel;   }
 bool SNMIPapyrus::IsDebugLoggingEnabled(RE::StaticFunctionTag*)
 {
-    return SNMI::GetSettings().debugLogging;
+    const auto& settings = SNMI::GetSettings();
+    return settings.enablePlugin && settings.debugLogging;
 }
 
 bool SNMIPapyrus::Register(RE::BSScript::IVirtualMachine* a_vm)
 {
-    a_vm->RegisterFunction("OnDCursesEventTriggered", "SNMI_Native", handle_dev_curses::on_event_triggered);
+    const bool enabled = SNMI::GetSettings().enablePlugin;
+    // Keep every native signature bound while substituting no-ops in disabled mode.
+    const auto registerAction = [a_vm, enabled]<typename... Args>(const char* name, void (*callback)(Args...)) {
+        a_vm->RegisterFunction(name, "SNMI_Native", enabled ? callback : +[](Args...) {});
+    };
+
     a_vm->RegisterFunction("IsDebugLoggingEnabled", "SNMI_Native", IsDebugLoggingEnabled);
-    a_vm->RegisterFunction("SetMilkLevel", "SNMI_Native", SetMilkLevel);
-	a_vm->RegisterFunction("SetMilkMax", "SNMI_Native", SetMilkMax);
-    a_vm->RegisterFunction("SetLactacidLevel", "SNMI_Native", SetLactacidLevel);	
-	a_vm->RegisterFunction("SetLactacidMax", "SNMI_Native", SetLactacidMax);		
-	a_vm->RegisterFunction("SetMilkString", "SNMI_Native", SetMilkString);
-    a_vm->RegisterFunction("SetKeepaliveLevel", "SNMI_Native", SetKeepaliveLevel);
-	a_vm->RegisterFunction("SetMaidLevel", "SNMI_Native", SetMaidLevel);
+    registerAction("OnDCursesEventTriggered", handle_dev_curses::on_event_triggered);
+    registerAction("SetMilkLevel", SetMilkLevel);
+    registerAction("SetMilkMax", SetMilkMax);
+    registerAction("SetLactacidLevel", SetLactacidLevel);
+    registerAction("SetLactacidMax", SetLactacidMax);
+    registerAction("SetMilkString", SetMilkString);
+    registerAction("SetKeepaliveLevel", SetKeepaliveLevel);
+    registerAction("SetMaidLevel", SetMaidLevel);
 
-	a_vm->RegisterFunction("set_yps_AddictionLevel", "SNMI_Native", set_yps_AddictionLevel);
-	a_vm->RegisterFunction("set_yps_AddictionBuff", "SNMI_Native", set_yps_AddictionBuff);
-	a_vm->RegisterFunction("set_yps_HeelsWorn", "SNMI_Native", set_yps_HeelsWorn);
+    registerAction("set_yps_AddictionLevel", set_yps_AddictionLevel);
+    registerAction("set_yps_AddictionBuff", set_yps_AddictionBuff);
+    registerAction("set_yps_HeelsWorn", set_yps_HeelsWorn);
 
-	a_vm->RegisterFunction("set_Apropos2Vstate", "SNMI_Native", set_Apropos2Vstate);
-	a_vm->RegisterFunction("set_Apropos2Astate", "SNMI_Native", set_Apropos2Astate);
-	a_vm->RegisterFunction("set_Apropos2Ostate", "SNMI_Native", set_Apropos2Ostate);
+    registerAction("set_Apropos2Vstate", set_Apropos2Vstate);
+    registerAction("set_Apropos2Astate", set_Apropos2Astate);
+    registerAction("set_Apropos2Ostate", set_Apropos2Ostate);
 
-	a_vm->RegisterFunction("set_lovesickness_flag", "SNMI_Native", set_lovesickness_flag);
-	a_vm->RegisterFunction("set_lovesickness_euphoria", "SNMI_Native", set_lovesickness_euphoria);
+    registerAction("set_lovesickness_flag", set_lovesickness_flag);
+    registerAction("set_lovesickness_euphoria", set_lovesickness_euphoria);
 
-
-
-	a_vm->RegisterFunction("SetYpsConditionString", "SNMI_Native", SetYpsConditionString);
+    registerAction("SetYpsConditionString", SetYpsConditionString);
     return true;
 }
 
