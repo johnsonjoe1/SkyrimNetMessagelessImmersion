@@ -150,6 +150,12 @@ namespace SNMI
         settings.enableConstantWhiningAboutApropos = GetPrivateProfileIntW(L"Thoughts", L"EnableConstantWhiningAboutApropos", 1, configPath.c_str()) != 0;
         SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.enableConstantWhiningAboutApropos.  New variable value = {}", settings.enableConstantWhiningAboutApropos);
 
+        settings.cooldownForConstantWhiningAboutAproposOral = GetPrivateProfileIntW(L"Thoughts", L"CooldownForConstantWhiningAboutAproposOral", 195, configPath.c_str());
+        if (settings.cooldownForConstantWhiningAboutAproposOral < 0) {
+            settings.cooldownForConstantWhiningAboutAproposOral = 195;
+        }
+        SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.cooldownForConstantWhiningAboutAproposOral.  New variable value = {}", settings.cooldownForConstantWhiningAboutAproposOral);
+
         settings.enableConstantWhiningAboutFatigue = GetPrivateProfileIntW(L"Thoughts", L"EnableConstantWhiningAboutFatigue", 1, configPath.c_str()) != 0;
         SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.enableConstantWhiningAboutFatigue.  New variable value = {}", settings.enableConstantWhiningAboutFatigue);
 

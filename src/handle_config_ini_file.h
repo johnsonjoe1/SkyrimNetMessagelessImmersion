@@ -15,6 +15,7 @@ namespace SNMI
         int SLSFthoughtCooldown{ 300 };
         bool enableConstantWhining{ true };
         bool enableConstantWhiningAboutApropos{ true };
+        int cooldownForConstantWhiningAboutAproposOral{ 195 };
         bool enableConstantWhiningAboutFatigue{ true };
         bool enableConstantWhiningAboutHunger{ true };
         bool enableConstantWhiningAboutThirst{ true };

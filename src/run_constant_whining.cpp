@@ -14,8 +14,9 @@ namespace
 	std::optional<std::chrono::steady_clock::time_point> lastYpsHeelsWhiningTimestamp;
 	std::optional<std::chrono::steady_clock::time_point> lastBimboCorruptionWhiningTimestamp;
 	std::optional<std::chrono::steady_clock::time_point> lastArousalWhiningTimestamp;
+	std::optional<std::chrono::steady_clock::time_point> lastAproposOralWhiningTimestamp;
 
-	void complain_about_apropos_wear(RE::PlayerCharacter* player)
+	void complain_about_apropos_wear(RE::PlayerCharacter* player, std::chrono::seconds oralCooldown)
 	{
 		auto* dataHandler = RE::TESDataHandler::GetSingleton();
 		const auto* apropos = dataHandler ? dataHandler->LookupModByName("Apropos2.esp") : nullptr;
@@ -72,9 +73,11 @@ namespace
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
 				"Your ass still hurts from being fucked in the ass hard. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
 		}
-		if (wear.oralPain) {
+		if (wear.oralPain &&
+			(!lastAproposOralWhiningTimestamp || std::chrono::steady_clock::now() - *lastAproposOralWhiningTimestamp >= oralCooldown)) {
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
 				"Your mouth still hurts from being mouth-fucked and made to give blowjobs. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
+			lastAproposOralWhiningTimestamp = std::chrono::steady_clock::now();
 		}
 	}
 }
@@ -154,7 +157,7 @@ void run_constant_whining_in_case_of_silence()
 			}
 		}
 		if (settings.enableConstantWhiningAboutApropos) {
-			complain_about_apropos_wear(player);
+			complain_about_apropos_wear(player, std::chrono::seconds(settings.cooldownForConstantWhiningAboutAproposOral));
 		}
 		if (settings.enableConstantWhiningAboutYpsHeels && actually_wearing_heels_according_to_yps_thoughts &&
 			(!lastYpsHeelsWhiningTimestamp || std::chrono::steady_clock::now() - *lastYpsHeelsWhiningTimestamp >=
