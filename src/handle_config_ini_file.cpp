@@ -5,10 +5,71 @@
 #include <cwchar>
 #include <cwctype>
 #include <limits>
+#include <optional>
+#include <string_view>
 
 namespace
 {
     SNMI::Settings settings;
+
+    constexpr REL::Version minimumConfigVersion{ 0, 7, 5 };
+
+    constexpr std::optional<REL::Version> ParseConfigVersion(std::wstring_view value)
+    {
+        REL::Version version;
+        for (std::size_t part = 0; part < 4; ++part) {
+            if (value.empty() || value.front() < L'0' || value.front() > L'9') {
+                return std::nullopt;
+            }
+
+            unsigned int component = 0;
+            while (!value.empty() && value.front() >= L'0' && value.front() <= L'9') {
+                component = component * 10 + (value.front() - L'0');
+                if (component > std::numeric_limits<REL::Version::value_type>::max()) {
+                    return std::nullopt;
+                }
+                value.remove_prefix(1);
+            }
+            version[part] = static_cast<REL::Version::value_type>(component);
+
+            if (value.empty()) {
+                return part >= 2 ? std::optional{ version } : std::nullopt;
+            }
+            if (value.front() != L'.') {
+                return std::nullopt;
+            }
+            value.remove_prefix(1);
+        }
+        return std::nullopt;
+    }
+
+    void CheckConfigVersion(const std::filesystem::path& configPath)
+    {
+        wchar_t value[64]{};
+        const auto length = GetPrivateProfileStringW(L"General", L"ConfigVersion", L"", value, 64, configPath.c_str());
+        std::wstring_view versionText(value, length);
+        while (!versionText.empty() && std::iswspace(versionText.front())) {
+            versionText.remove_prefix(1);
+        }
+        while (!versionText.empty() && std::iswspace(versionText.back())) {
+            versionText.remove_suffix(1);
+        }
+        const auto version = length < 63 ? ParseConfigVersion(versionText) : std::nullopt;
+        const auto runningVersion = SKSE::PluginDeclaration::GetSingleton()->GetVersion();
+        if (!version || *version < minimumConfigVersion) {
+            const auto minimum = std::format(L"{}.{}.{}", minimumConfigVersion.major(), minimumConfigVersion.minor(), minimumConfigVersion.patch());
+            const auto found = version ? version->wstring(L".") : versionText.empty() ? L"missing" : L"invalid";
+            SKSE::log::warn("INI ConfigVersion is missing, invalid, or below the supported minimum ({}). Loading recognized settings.", minimumConfigVersion.string("."));
+            const auto message = std::format(
+                L"The SkyrimNetMessagelessImmersion.ini ConfigVersion is {}. The minimum supported version is {}.\n\n"
+                L"Your recognized settings will still load. To update the INI, copy your settings into the INI shipped with SNMI.\n\n{}",
+                found, minimum, configPath.native());
+            MessageBoxW(nullptr, message.c_str(), L"SkyrimNetMessagelessImmersion configuration", MB_OK | MB_ICONWARNING | MB_TASKMODAL);
+        } else if (*version > runningVersion) {
+            SKSE::log::warn("INI ConfigVersion {} is newer than SNMI {}. Unrecognized settings will be ignored.",
+                version->string("."), runningVersion.string("."));
+        }
+    }
 
     std::filesystem::path GetPluginDirectory()
     {
@@ -42,6 +103,7 @@ namespace SNMI
     {
         const auto configPath = GetPluginDirectory() / L"SkyrimNetMessagelessImmersion.ini";
         SKSE::log::info("Trying to read config file now.  If you use MO2, the base tree position of the expected file location will appear to be in the real game folder, not your mod directory.  That is normal.  The rest of the path is what counts.  For debugging purposes we still print the internal expected location:  Expected location = {}", configPath.string());
+        CheckConfigVersion(configPath);
 
         settings.enablePlugin = GetPrivateProfileIntW(L"General", L"EnablePlugin", 1, configPath.c_str()) != 0;
         if (!settings.enablePlugin) {

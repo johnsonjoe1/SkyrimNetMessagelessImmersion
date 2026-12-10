@@ -104,6 +104,7 @@ Additional working settings:
 
 | Section | Setting | Supplied value and behavior |
 | --- | --- | --- |
+| `[General]` | `ConfigVersion` | SNMI release that shipped the INI. Versions below `0.7.5` and missing or invalid values show a startup warning. Recognized settings still load. |
 | `[General]` | `EnablePlugin` | `1` enables SNMI and is the default when omitted. `0` disables gameplay functionality while retaining startup logging, config loading, and no-op Papyrus bindings. Restart the game after editing. |
 | `[General]` | `DebugLogging` | `1` enables verbose native logging and the bridge's guarded Papyrus traces. `0` limits native logging to warnings/errors after startup configuration and disables those traces. If omitted, defaults to `0`. It does not disable HUD reports or character-name-dependent debug popups. |
 | `[Thoughts]` | `SLSFthoughtThreshold` | `5`: minimum absolute fame change per category since the previous check. `0` allows any change; negative values fall back to `5`. |
