@@ -111,7 +111,9 @@ Additional working settings:
 | `[Timing]` | `UpdateInterval` | `5`: periodic check interval in whole seconds. Values below `1` are treated as `1`. |
 | `[Timing]` | `SilenceRequiredBeforeSpontaneousStatusWhining` | `90`: seconds since the last SNMI thought submission or periodic dialogue check before spontaneous complaints are eligible. Accepts non-negative whole numbers; invalid values fall back to `90`. The character name `Lillith` currently overrides this to `20`. |
 
-`EnableAproposThoughts` is a placeholder and currently has no effect. Most other behavior remains hard-coded, including character-name-dependent debug behavior for `Lillith`. The silence setting does not change fixed delays such as the 19-second delay for YPS style-change thoughts.
+`EnableAproposThoughts` under `[Thoughts]` controls thoughts about worsening or healing Apropos2 wear and defaults to `1`. Recurring wear complaints have their own switch, `EnableConstantWhiningAboutApropos`.
+
+Most other behavior remains hard-coded, including character-name-dependent debug behavior for `Lillith`. The silence setting does not change fixed delays such as the 19-second delay for YPS style-change thoughts.
 
 If you want, you can disable e.g. the background thought channel. On SkyrimNet beta25 RC7 or later, disable or edit it through the `johnsonjoe1.snmi` external plugin in SkyrimNet's dashboard. On RC6 or earlier, delete or edit `SKSE/Plugins/SkyrimNet/config/triggers/SNMI_Pump_BACKGROUNDCHANNEL_PlayerThought.yaml`.
 

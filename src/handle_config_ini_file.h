@@ -8,6 +8,7 @@ namespace SNMI
         bool debugLogging{ true };
 		bool enablePlayerDirtThoughts{ true };
 		bool enableMilkThoughts{ true };
+        bool enableAproposThoughts{ true };
         bool enableANDNudityThoughts{ true };
         bool enableSLSFthoughts{ true };
         int SLSFthoughtThreshold{ 5 };
