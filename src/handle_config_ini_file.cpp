@@ -180,6 +180,12 @@ namespace SNMI
         settings.enableConstantWhiningAboutDirt = GetPrivateProfileIntW(L"Thoughts", L"EnableConstantWhiningAboutDirt", 1, configPath.c_str()) != 0;
         SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.enableConstantWhiningAboutDirt.  New variable value = {}", settings.enableConstantWhiningAboutDirt);
 
+        settings.cooldownForConstantWhiningAboutDirt = GetPrivateProfileIntW(L"Thoughts", L"CooldownForConstantWhiningAboutDirt", 210, configPath.c_str());
+        if (settings.cooldownForConstantWhiningAboutDirt < 0) {
+            settings.cooldownForConstantWhiningAboutDirt = 210;
+        }
+        SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.cooldownForConstantWhiningAboutDirt.  New variable value = {}", settings.cooldownForConstantWhiningAboutDirt);
+
         settings.enableConstantWhiningAboutArousal = GetPrivateProfileIntW(L"Thoughts", L"EnableConstantWhiningAboutArousal", 1, configPath.c_str()) != 0;
         SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.enableConstantWhiningAboutArousal.  New variable value = {}", settings.enableConstantWhiningAboutArousal);
 
