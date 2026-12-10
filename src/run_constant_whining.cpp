@@ -18,6 +18,7 @@ namespace
 	std::optional<std::chrono::steady_clock::time_point> lastAproposVaginalWhiningTimestamp;
 	std::optional<std::chrono::steady_clock::time_point> lastAproposAnalWhiningTimestamp;
 	std::optional<std::chrono::steady_clock::time_point> lastDirtWhiningTimestamp;
+	std::optional<std::chrono::steady_clock::time_point> lastFatigueWhiningTimestamp;
 
 	void complain_about_apropos_wear(RE::PlayerCharacter* player, std::chrono::seconds oralCooldown,
 		std::chrono::seconds vaginalCooldown, std::chrono::seconds analCooldown)
@@ -107,9 +108,12 @@ void run_constant_whining_in_case_of_silence()
 		// LillithOnlyBox(std::format("run_constant_whining_in_case_of_silence() ran after at least {} seconds without a thought.", requiredSilence));
 		// LillithOnlyHUDmessage(std::format("run_constant_whining_...() ran ({} sec no thought).", requiredSilence));
 
-		if (settings.enableConstantWhiningAboutFatigue && handle_iNeed::previous_iNeed_fatigue_level == 3) {
+		if (settings.enableConstantWhiningAboutFatigue && handle_iNeed::previous_iNeed_fatigue_level == 3 &&
+			(!lastFatigueWhiningTimestamp || std::chrono::steady_clock::now() - *lastFatigueWhiningTimestamp >=
+				std::chrono::seconds(settings.cooldownForConstantWhiningAboutFatigue))) {
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
 				"You are extremely tired. You need a good long night of sleep. Your base Stamina and Magicka are reduced by about 55%. Your movement speed is reduced by 15%. And you can learn new skills 70% slower. Say so in your response and make clear that you are speaking about your fatigue from sleep deprivation.  But don't mention any exact numbers in your response.");
+			lastFatigueWhiningTimestamp = std::chrono::steady_clock::now();
 		}
 		if (settings.enableConstantWhiningAboutHunger && handle_iNeed::previous_iNeed_hunger_level == 3) {
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
