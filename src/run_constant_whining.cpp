@@ -76,8 +76,15 @@ namespace
 			bool vaginalStaminaRegeneration = false;
 			bool vaginalHealthRegeneration = false;
 			bool vaginalMovementSpeed = false;
+
 			bool analPain = false;
+			bool analStaminaRegeneration = false;
+			bool analHealthRegeneration = false;
+			bool analMovementSpeed = false;
+
 			bool oralPain = false;
+			bool oralSpeech = false;
+			bool oralMagickaRegeneration = false;
 		};
 
 		WearEffectVisitor wear(apropos);
@@ -94,21 +101,40 @@ namespace
 				if (wear.vaginalStaminaRegeneration) {
 					vaginalComplaint += "And also your stamina regeneration is affected, making spellcasting harder because of the pussy pain. ";
 				}	
-				vaginalComplaint += "In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.";
+				vaginalComplaint += "In your own words, complain about the lingering pain and make it absolutely clear that you are speaking about soreness in your pussy, because the player wouldn't know what you are referring to.  Maybe even hint at the reasons what caused it.";
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
 				vaginalComplaint.c_str());
 			lastAproposVaginalWhiningTimestamp = std::chrono::steady_clock::now();
 		}
 		if (wear.analPain &&
 			(!lastAproposAnalWhiningTimestamp || std::chrono::steady_clock::now() - *lastAproposAnalWhiningTimestamp >= analCooldown)) {
+				std::string analComplaint = "Your ass still hurts from being fucked in the ass hard. The pain is taking a toll on you. ";
+				if (wear.analMovementSpeed) {
+					analComplaint += "In particular your movement speed is affected, because you cannot walk so fast with your ass in pain. ";
+				}
+				if (wear.analHealthRegeneration) {
+					analComplaint += "In particular your health regeneration is also affected, making recovery slower because of the injury in your ass. ";
+				}
+				if (wear.analStaminaRegeneration) {
+					analComplaint += "And also your stamina regeneration is affected, making spellcasting harder because of the ass pain. ";
+				}
+				analComplaint += "In your own words, complain about the lingering pain and make it absolutely clear that you are speaking about soreness in your ass, because the player wouldn't know what you are referring to.  Maybe even hint at the reasons what caused it.";
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
-				"Your ass still hurts from being fucked in the ass hard. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
+				analComplaint.c_str());
 			lastAproposAnalWhiningTimestamp = std::chrono::steady_clock::now();
 		}
 		if (wear.oralPain &&
 			(!lastAproposOralWhiningTimestamp || std::chrono::steady_clock::now() - *lastAproposOralWhiningTimestamp >= oralCooldown)) {
+				std::string oralComplaint = "Your mouth still hurts from being mouth-fucked and made to give blowjobs. The pain is taking a toll on you. ";
+				if (wear.oralSpeech) {
+					oralComplaint += "In particular your speech is affected, making it harder to talk because of the mouth pain. ";
+				}
+				if (wear.oralMagickaRegeneration) {
+					oralComplaint += "In particular your Magicka regeneration is also affected, making spellcasting harder because of the injury in your mouth. ";
+				}
+				oralComplaint += "In your own words, complain about the lingering pain and make it absolutely clear that you are speaking about soreness in your mouth from getting fucked in the mouth, because the player wouldn't know what you are referring to.  Maybe even hint at the reasons what caused it.";
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
-				"Your mouth still hurts from being mouth-fucked and made to give blowjobs. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
+				oralComplaint.c_str());
 			lastAproposOralWhiningTimestamp = std::chrono::steady_clock::now();
 		}
 	}
