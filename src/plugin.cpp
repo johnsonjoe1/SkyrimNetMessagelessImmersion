@@ -240,7 +240,15 @@ namespace
 		handle_player_dirt::handle_player_dirt_changes();
 		handle_timeout_for_stale_scenes();
 		DumpThoughts::play_silence_delayed_thoughts_if_possible();
-		run_constant_whining_in_case_of_silence();
+
+		if (player_is_in_ANY_SL_scene() || player_is_in_BATTLEFUCK_scene()) {
+			// In the middle of a SL scene, we don't want to run any background constant whining, because that would be out of place.
+			SKSE::log::info("Constant whining might be due, but player is in an SL or BattleFuck scene, so we will not process it.");	
+		} else {
+			run_constant_whining_in_case_of_silence();
+		}
+
+
 
 		logger::info("\n******************************************************************************\n***** RunPeriodicChecksIfDue():  FINISHED DOING PERIODIC CHECKS *****\n***** Callbacks and events, that happen driven by other mods are handled separately *****\n******************************************************************************");
 	}
