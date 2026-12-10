@@ -20,6 +20,7 @@ namespace
 	std::optional<std::chrono::steady_clock::time_point> lastDirtWhiningTimestamp;
 	std::optional<std::chrono::steady_clock::time_point> lastFatigueWhiningTimestamp;
 	std::optional<std::chrono::steady_clock::time_point> lastHungerWhiningTimestamp;
+	std::optional<std::chrono::steady_clock::time_point> lastThirstWhiningTimestamp;
 
 	void complain_about_apropos_wear(RE::PlayerCharacter* player, std::chrono::seconds oralCooldown,
 		std::chrono::seconds vaginalCooldown, std::chrono::seconds analCooldown)
@@ -123,9 +124,12 @@ void run_constant_whining_in_case_of_silence()
 				"You are extremely hungry. You need to eat a substantial meal to regain your strength. Your base Health regeneration and damage output are reduced by 70%. And sleeping is less effective by about 20%. Say so in your response and make clear that you are speaking about your hunger.  But don't mention any exact numbers in your response.");
 			lastHungerWhiningTimestamp = std::chrono::steady_clock::now();
 		}
-		if (settings.enableConstantWhiningAboutThirst && handle_iNeed::previous_iNeed_thirst_level == 3) {
+		if (settings.enableConstantWhiningAboutThirst && handle_iNeed::previous_iNeed_thirst_level == 3 &&
+			(!lastThirstWhiningTimestamp || std::chrono::steady_clock::now() - *lastThirstWhiningTimestamp >=
+				std::chrono::seconds(settings.cooldownForConstantWhiningAboutThirst))) {
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
 				"You are extremely thirsty. You need to drink a substantial amount of water to stay hydrated. Your base Stamina and Magicka regeneration are reduced by about 70%. And sleeping is less effective by about 20%. And also you need 70% more time in between shouts from your dry throat. Say so in your response and make clear that you are speaking about your thirst.  But don't mention any exact numbers in your response.");
+			lastThirstWhiningTimestamp = std::chrono::steady_clock::now();
 		}
 		if (settings.enableConstantWhiningAboutDirt &&
 			(!lastDirtWhiningTimestamp || std::chrono::steady_clock::now() - *lastDirtWhiningTimestamp >=
