@@ -329,21 +329,25 @@ bool handle_DDUD::handle_DDUD_speedmult_penalty_effect(
 		return false;
 	}
 
+	// Check if the effect is a SpeedMult Penalty, because if not there's nothing to do here.
 	if (std::strcmp(base->GetName(), "SpeedMult Penalty") != 0) {
 		return false;
 	}
+	// Check if the source of the effect is either "BootSlow-Enchant" or "Hobble Skirt". If not, there's nothing to do here.
 	if ( (std::strcmp(source->GetName(), "BootSlow-Enchant") != 0) && (std::strcmp(source->GetName(), "Hobble Skirt") != 0)) {
 		return false;
 	}
 
-	if (std::strcmp(source->GetName(), "BootSlow-Enchant") != 0) {
+	// If the source is "BootSlow-Enchant", handle the corresponding thought.
+	if (std::strcmp(source->GetName(), "BootSlow-Enchant") == 0) {
 		if (a_event->isApplied) {
 			DumpThoughts::throw_out_TTS_thought_message_after_silence(
 				"In those boots or shoes, that you got locked onto your feet, you cannot walk as fast any more. Say so in your response, and make it clear that you are speaking about your footwear.",
 				21);
 		}
 	}
-	if (std::strcmp(source->GetName(), "Hobble Skirt") != 0) {
+	// If the source is "Hobble Skirt", handle the corresponding thought.
+	if (std::strcmp(source->GetName(), "Hobble Skirt") == 0) {
 		if (a_event->isApplied) {
 			DumpThoughts::throw_out_TTS_thought_message_after_silence(
 				"In that hobble skirt, that you got locked onto your legs, you cannot walk as fast any more. Say so in your response, and make it clear that you are speaking about your hobbleskirt.",
