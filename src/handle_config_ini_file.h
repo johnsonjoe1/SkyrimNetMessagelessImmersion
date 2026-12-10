@@ -23,6 +23,7 @@ namespace SNMI
         bool enableConstantWhiningAboutSickness{ true };
         bool enableConstantWhiningAboutBimboCorruption{ true };
         bool enableConstantWhiningAboutYpsHeels{ true };
+        int cooldownForConstantWhiningAboutYpsHeels{ 180 };
         bool enableLicensesPlayerOppressionThoughts{ true };
         bool enableDirectPushOfYPSThoughtsToSkyrimNetPlayerThoughts{ true };
 		int updateInterval{ 5 };

@@ -174,6 +174,12 @@ namespace SNMI
         settings.enableConstantWhiningAboutYpsHeels = GetPrivateProfileIntW(L"Thoughts", L"EnableConstantWhiningAboutYpsHeels", 1, configPath.c_str()) != 0;
         SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.enableConstantWhiningAboutYpsHeels.  New variable value = {}", settings.enableConstantWhiningAboutYpsHeels);
 
+        settings.cooldownForConstantWhiningAboutYpsHeels = GetPrivateProfileIntW(L"Thoughts", L"CooldownForConstantWhiningAboutYpsHeels", 180, configPath.c_str());
+        if (settings.cooldownForConstantWhiningAboutYpsHeels < 0) {
+            settings.cooldownForConstantWhiningAboutYpsHeels = 180;
+        }
+        SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.cooldownForConstantWhiningAboutYpsHeels.  New variable value = {}", settings.cooldownForConstantWhiningAboutYpsHeels);
+
         settings.enableLicensesPlayerOppressionThoughts = GetPrivateProfileIntW(L"Thoughts", L"EnableLicensesPlayerOppressionThoughts", 1, configPath.c_str()) != 0;
         SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.enableLicensesPlayerOppressionThoughts.  New variable value = {}", settings.enableLicensesPlayerOppressionThoughts);
 

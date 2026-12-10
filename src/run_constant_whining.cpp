@@ -7,9 +7,12 @@
 #include "handle_yps.h"
 #include "misc.h"
 #include "RE/S/SendHUDMessage.h"
+#include <optional>
 
 namespace
 {
+	std::optional<std::chrono::steady_clock::time_point> lastYpsHeelsWhiningTimestamp;
+
 	void complain_about_apropos_wear(RE::PlayerCharacter* player)
 	{
 		auto* dataHandler = RE::TESDataHandler::GetSingleton();
@@ -145,7 +148,9 @@ void run_constant_whining_in_case_of_silence()
 		if (settings.enableConstantWhiningAboutApropos) {
 			complain_about_apropos_wear(player);
 		}
-		if (settings.enableConstantWhiningAboutYpsHeels && actually_wearing_heels_according_to_yps_thoughts) {
+		if (settings.enableConstantWhiningAboutYpsHeels && actually_wearing_heels_according_to_yps_thoughts &&
+			(!lastYpsHeelsWhiningTimestamp || std::chrono::steady_clock::now() - *lastYpsHeelsWhiningTimestamp >=
+				std::chrono::seconds(settings.cooldownForConstantWhiningAboutYpsHeels))) {
 			const char* heelsThought = nullptr;
 			switch (handle_yps::get_current_heels_training_status()) {
 			case YpsHeelTrainingStatus::untrained_feet:
@@ -172,6 +177,7 @@ void run_constant_whining_in_case_of_silence()
 
 			if (heelsThought) {
 				DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(heelsThought);
+				lastYpsHeelsWhiningTimestamp = std::chrono::steady_clock::now();
 			}
 		}
 	}
