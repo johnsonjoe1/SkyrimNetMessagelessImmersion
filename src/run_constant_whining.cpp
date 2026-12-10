@@ -12,6 +12,7 @@
 namespace
 {
 	std::optional<std::chrono::steady_clock::time_point> lastYpsHeelsWhiningTimestamp;
+	std::optional<std::chrono::steady_clock::time_point> lastBimboCorruptionWhiningTimestamp;
 
 	void complain_about_apropos_wear(RE::PlayerCharacter* player)
 	{
@@ -121,7 +122,9 @@ void run_constant_whining_in_case_of_silence()
 		}
 		if (auto* dataHandler = RE::TESDataHandler::GetSingleton()) {
 
-			if (settings.enableConstantWhiningAboutBimboCorruption) {
+			if (settings.enableConstantWhiningAboutBimboCorruption &&
+				(!lastBimboCorruptionWhiningTimestamp || std::chrono::steady_clock::now() - *lastBimboCorruptionWhiningTimestamp >=
+					std::chrono::seconds(settings.cooldownForConstantWhiningAboutBimboCorruption))) {
 
 				// BoS's CC_SexEventsScript.CC_PlayerBimboLevel property is bound to CC_PlayerBimboScore.
 				auto* corruption = dataHandler->LookupForm<RE::TESGlobal>(0x33192B, "CustomComments.esp");
@@ -133,6 +136,7 @@ void run_constant_whining_in_case_of_silence()
 					DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(std::format(
 						"Your current bimbo corruption level is {:.0f}, which is high or worse, because at 100 you will permanently become a bimbo. Speak in character, like a brainless bimbo, and let the player know how the bimbo corruption makes your mind foggy and unable to focus on anything but fashion and pleasure.  Your thoughts should make is somewhat clear, that you are speaking about very high bimbo corruption levels of your mind.",
 						corruption->value));
+					lastBimboCorruptionWhiningTimestamp = std::chrono::steady_clock::now();
 				} else if (corruption) {
 					// LillithOnlyBox(std::format(
 					// 	"Your current bimbo corruption level is {:.0f}, which is not high enough to trigger the high corruption response.",

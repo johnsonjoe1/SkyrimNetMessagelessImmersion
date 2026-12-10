@@ -171,6 +171,12 @@ namespace SNMI
         settings.enableConstantWhiningAboutBimboCorruption = GetPrivateProfileIntW(L"Thoughts", L"EnableConstantWhiningAboutBimboCorruption", 1, configPath.c_str()) != 0;
         SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.enableConstantWhiningAboutBimboCorruption.  New variable value = {}", settings.enableConstantWhiningAboutBimboCorruption);
 
+        settings.cooldownForConstantWhiningAboutBimboCorruption = GetPrivateProfileIntW(L"Thoughts", L"CooldownForConstantWhiningAboutBimboCorruption", 185, configPath.c_str());
+        if (settings.cooldownForConstantWhiningAboutBimboCorruption < 0) {
+            settings.cooldownForConstantWhiningAboutBimboCorruption = 185;
+        }
+        SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.cooldownForConstantWhiningAboutBimboCorruption.  New variable value = {}", settings.cooldownForConstantWhiningAboutBimboCorruption);
+
         settings.enableConstantWhiningAboutYpsHeels = GetPrivateProfileIntW(L"Thoughts", L"EnableConstantWhiningAboutYpsHeels", 1, configPath.c_str()) != 0;
         SKSE::log::info("Finished reading (or defaulting to fallback for) config variable settings.enableConstantWhiningAboutYpsHeels.  New variable value = {}", settings.enableConstantWhiningAboutYpsHeels);
 
