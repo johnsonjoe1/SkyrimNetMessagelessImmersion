@@ -13,6 +13,7 @@ namespace
 {
 	std::optional<std::chrono::steady_clock::time_point> lastYpsHeelsWhiningTimestamp;
 	std::optional<std::chrono::steady_clock::time_point> lastBimboCorruptionWhiningTimestamp;
+	std::optional<std::chrono::steady_clock::time_point> lastArousalWhiningTimestamp;
 
 	void complain_about_apropos_wear(RE::PlayerCharacter* player)
 	{
@@ -115,9 +116,12 @@ void run_constant_whining_in_case_of_silence()
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
 				"You are suffering from the most severe stage of Ataxia. The disease is making you move more slowly and deal less damage to enemies. Say so in your response and make clear that these symptoms are caused by your severe Ataxia.");
 		}
-		if (settings.enableConstantWhiningAboutArousal) {
+		if (settings.enableConstantWhiningAboutArousal &&
+			(!lastArousalWhiningTimestamp || std::chrono::steady_clock::now() - *lastArousalWhiningTimestamp >=
+				std::chrono::seconds(settings.cooldownForConstantWhiningAboutArousal))) {
 			if (const auto arousalThought = handle_arousal::get_current_high_arousal_thought(); !arousalThought.empty()) {
 				DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(arousalThought);
+				lastArousalWhiningTimestamp = std::chrono::steady_clock::now();
 			}
 		}
 		if (auto* dataHandler = RE::TESDataHandler::GetSingleton()) {

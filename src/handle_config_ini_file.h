@@ -20,6 +20,7 @@ namespace SNMI
         bool enableConstantWhiningAboutThirst{ true };
         bool enableConstantWhiningAboutDirt{ true };
         bool enableConstantWhiningAboutArousal{ true };
+        int cooldownForConstantWhiningAboutArousal{ 190 };
         bool enableConstantWhiningAboutSickness{ true };
         bool enableConstantWhiningAboutBimboCorruption{ true };
         int cooldownForConstantWhiningAboutBimboCorruption{ 185 };
