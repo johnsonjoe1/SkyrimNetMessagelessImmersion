@@ -61,15 +61,15 @@ namespace
 		target->VisitEffects(wear);
 		if (wear.vaginalPain) {
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
-				"Your pussy still hurts from wear and tear, and the pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts.");
+				"Your pussy still hurts from being fucked hard. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
 		}
 		if (wear.analPain) {
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
-				"Your ass still hurts from wear and tear, and the pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts.");
+				"Your ass still hurts from being fucked in the ass hard. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
 		}
 		if (wear.oralPain) {
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
-				"Your mouth still hurts from wear and tear, and the pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts.");
+				"Your mouth still hurts from being mouth-fucked and made to give blowjobs. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
 		}
 	}
 }
