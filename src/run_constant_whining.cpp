@@ -59,12 +59,23 @@ namespace
 					vaginalPain = true;
 					break;
 				case 0xAA0B:  // Anal health regeneration
+					analHealthRegeneration = true;
+					analPain = true;
+					break;				
 				case 0xAA0D:  // Anal movement speed
+					analMovementSpeed = true;
+					analPain = true;
+					break;				
 				case 0xAA1B:  // Anal stamina regeneration
+					analStaminaRegeneration = true;
 					analPain = true;
 					break;
 				case 0xAA17:  // Oral speech
+					oralSpeech = true;
+					oralPain = true;
+					break;				
 				case 0xAA19:  // Oral magicka regeneration
+					oralMagickaRegeneration = true;
 					oralPain = true;
 					break;
 				}
