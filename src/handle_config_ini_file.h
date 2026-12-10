@@ -17,6 +17,7 @@ namespace SNMI
         bool enableConstantWhiningAboutApropos{ true };
         int cooldownForConstantWhiningAboutAproposOral{ 195 };
         int cooldownForConstantWhiningAboutAproposVaginal{ 200 };
+        int cooldownForConstantWhiningAboutAproposAnal{ 205 };
         bool enableConstantWhiningAboutFatigue{ true };
         bool enableConstantWhiningAboutHunger{ true };
         bool enableConstantWhiningAboutThirst{ true };

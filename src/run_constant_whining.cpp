@@ -16,8 +16,10 @@ namespace
 	std::optional<std::chrono::steady_clock::time_point> lastArousalWhiningTimestamp;
 	std::optional<std::chrono::steady_clock::time_point> lastAproposOralWhiningTimestamp;
 	std::optional<std::chrono::steady_clock::time_point> lastAproposVaginalWhiningTimestamp;
+	std::optional<std::chrono::steady_clock::time_point> lastAproposAnalWhiningTimestamp;
 
-	void complain_about_apropos_wear(RE::PlayerCharacter* player, std::chrono::seconds oralCooldown, std::chrono::seconds vaginalCooldown)
+	void complain_about_apropos_wear(RE::PlayerCharacter* player, std::chrono::seconds oralCooldown,
+		std::chrono::seconds vaginalCooldown, std::chrono::seconds analCooldown)
 	{
 		auto* dataHandler = RE::TESDataHandler::GetSingleton();
 		const auto* apropos = dataHandler ? dataHandler->LookupModByName("Apropos2.esp") : nullptr;
@@ -72,9 +74,11 @@ namespace
 				"Your pussy still hurts from being fucked hard. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
 			lastAproposVaginalWhiningTimestamp = std::chrono::steady_clock::now();
 		}
-		if (wear.analPain) {
+		if (wear.analPain &&
+			(!lastAproposAnalWhiningTimestamp || std::chrono::steady_clock::now() - *lastAproposAnalWhiningTimestamp >= analCooldown)) {
 			DumpThoughts::throw_out_IMPORTANT_TTS_thought_message(
 				"Your ass still hurts from being fucked in the ass hard. The pain is taking a toll on you. In your own words, complain about the lingering pain and make clear where it hurts and maybe also hint at the reasons what caused it.");
+			lastAproposAnalWhiningTimestamp = std::chrono::steady_clock::now();
 		}
 		if (wear.oralPain &&
 			(!lastAproposOralWhiningTimestamp || std::chrono::steady_clock::now() - *lastAproposOralWhiningTimestamp >= oralCooldown)) {
@@ -162,7 +166,8 @@ void run_constant_whining_in_case_of_silence()
 		if (settings.enableConstantWhiningAboutApropos) {
 			complain_about_apropos_wear(player,
 				std::chrono::seconds(settings.cooldownForConstantWhiningAboutAproposOral),
-				std::chrono::seconds(settings.cooldownForConstantWhiningAboutAproposVaginal));
+				std::chrono::seconds(settings.cooldownForConstantWhiningAboutAproposVaginal),
+				std::chrono::seconds(settings.cooldownForConstantWhiningAboutAproposAnal));
 		}
 		if (settings.enableConstantWhiningAboutYpsHeels && actually_wearing_heels_according_to_yps_thoughts &&
 			(!lastYpsHeelsWhiningTimestamp || std::chrono::steady_clock::now() - *lastYpsHeelsWhiningTimestamp >=
